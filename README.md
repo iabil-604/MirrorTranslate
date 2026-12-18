@@ -2,6 +2,17 @@
 
 镜译是 SillyTavern（酒馆）的正文翻译扩展：主模型照常用原文写故事，每条回复写完后，镜译把正文翻成你要的语言，写在原文旁边；它还能把正文读成有声小说，或者让你直接和角色打电话。发给主模型的始终是原文。
 
+**MirrorTranslate** lets you read a SillyTavern story in one language while the model writes in another. For example, you can read a Japanese reply in Chinese, compare the two paragraph by paragraph, or listen to each character in a different voice. On the next turn, MirrorTranslate keeps its translations out of the text sent back to the model.
+
+[安装](#安装) · [快速上手](#快速上手) · [维护者 / Maintainers](#维护者) · [社区与接入 / Community](#社区与接入) · [接口文档 / API](Public.md#公开接口) · [许可证 / AGPLv3](LICENSE)
+
+## 维护者
+
+| 维护者 · Maintainer | 角色 · Role | 部分贡献 · Selected work |
+| --- | --- | --- |
+| [**iabil-604**](https://github.com/iabil-604) | 仓库所有者、主要维护者<br>Repository owner and lead maintainer | [正文处理方案](https://github.com/iabil-604/MirrorTranslate/commit/a642c12b679c1f2ed81fdbb2b32763c27113d7c6)、[对白翻译](https://github.com/iabil-604/MirrorTranslate/commit/073dc06081005a1a71e950b32b3cb825ed0c5eb9)、[旧版聊天兼容](https://github.com/iabil-604/MirrorTranslate/commit/75e04849dfa3940f77b62b0ae24ec88e907d18ce)与[版本发布](https://github.com/iabil-604/MirrorTranslate/commit/0434ade4e50e81d7d3d45448e16a22e4e423f3b0)<br>Text processing profiles, dialogue translation, compatibility with older chats, and releases |
+| [**常夜灯**](https://github.com/yixipf784852-glitch) | 核心开发者、共同维护者<br>Core developer and co-maintainer | [朗读接口](https://github.com/iabil-604/MirrorTranslate/commit/008f86b784129bdaa3bf7b3791e7f97f3bd65c0c)、[实时通话](https://github.com/iabil-604/MirrorTranslate/commit/20d9f94b567bc8bac72616358c1a9b1e396f088b)、[正文接口](https://github.com/iabil-604/MirrorTranslate/commit/87494f621f9db2afc474693c115b5bda5ebd2956)与[沙盒测试工具](https://github.com/iabil-604/MirrorTranslate/commit/30496ec4fb5b92ee180ee61a6621649deb4d61c7)<br>The text-to-speech API, real-time calls, the reading API, and sandbox testing tools |
+
 ## 功能特点
 
 - **每条回复自动翻译**：回复写完就把正文翻好，译文写在每段原文下面；滑动、重新生成写出的回复也会补上。中途断了，补译只补缺的那几段。
@@ -283,6 +294,24 @@ https://github.com/iabil-604/MirrorTranslate.git
 2. 朗读的文字发给你选的声音服务（Fish Audio、GPT-SoVITS、豆包语音或 MiniMax）；语音输入的录音发给你选的转写服务。
 3. 连接的地址、Key 存在你的酒馆用户设置里；生成的音频、运行记录、通话记录存在你自己的浏览器里。
 4. 运行记录里可能有正文和模型的完整回答，发给别人前请先检查。镜译自己不收集任何统计数据。
+
+## 社区与接入
+
+镜译在类脑奥德赛社区收到了约 200 个赞，也有用户特意来道谢。谢谢每一位反馈问题、帮忙测试和分享改法的朋友。比如，有位用户分享了 TauriTavern 安卓版的音频下载补丁。我们把它合进了镜译，大家更新后就能直接用。
+
+**Community and integrations** · Members of the 类脑奥德赛 community have given MirrorTranslate around 200 likes and sent us messages of thanks. One user shared a fix for audio downloads in TauriTavern on Android. We included it in the extension so everyone can use it without installing a separate script.
+
+其他插件和角色卡可以通过镜译的[公开接口](Public.md#公开接口)读取原文、译文和翻译进度，也可以调用朗读和语音输入。下面是几个[接入实例](Public.md#当前接入情况)。
+
+| 项目 · Project | 接入方式 · How it works |
+| --- | --- |
+| 「东京都2051」 | 角色卡用 `reading` 读取 `cxx-story` 标签里的正文。<br>The character card uses the reading API to retrieve the story inside its `cxx-story` tags. |
+| 通用通讯终端 V4（小手机） | 配套补丁用 `floor.original` 识别原文，避免把新增译文误判成聊天回滚。<br>The compatibility patch checks the original text so that adding a translation no longer looks like a chat rollback. |
+| tokimemo | 用 `tts.speak` 读台词和睡前故事，通话时用到语音识别、模型回复和流式朗读。<br>tokimemo reads dialogue and bedtime stories aloud and combines speech recognition, model responses, and streaming audio for calls. |
+
+## 许可证 · License
+
+镜译采用 [GNU Affero General Public License v3.0（AGPLv3）](LICENSE) 发布。
 
 ## 更新记录
 
